@@ -1,0 +1,8 @@
+.import/
+.export/
+.cache/
+*.import
+*.tmp
+*.log
+*.translation
+export_presets.cfg

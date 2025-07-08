@@ -1,0 +1,36 @@
+GDRE Tools v1.0.0-rc.3
+Windows 10.0.26100, NVIDIA GeForce RTX 3050 Laptop GPU, opengl3
+Opening file: C:/Users/yehia/Desktop/game files/space shooters.pck
+Multiple passing candidates for bytecode version 13:
+3.5.0-stable (a7aad78), 3.2.0-stable (5565f55), 3.1.1-stable (514a3fb), 3.1.0-stable (1a36141)
+Choosing only one that matches engine version: 3.2.0-stable (5565f55).
+Verified 175 files, no errors detected!
+Extracted 175 files, no errors detected!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     29
+Failed scripts:                         0
+Imported resources for export session:  77
+Successfully converted:                 77
+Lossy:                                  0
+Rewrote metadata:                       0
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 3.2.3 to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

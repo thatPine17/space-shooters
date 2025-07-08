@@ -1,0 +1,119 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://8-bit Arcade In.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://sprites/background1.png" type="Texture" id=2]
+[ext_resource path="res://Sound/button touch.wav" type="AudioStream" id=3]
+[ext_resource path="res://sprites/boosts/quit.png" type="Texture" id=4]
+[ext_resource path="res://scenes/Button.gd" type="Script" id=5]
+[ext_resource path="res://scenes/youtube.gd" type="Script" id=6]
+[ext_resource path="res://sprites/buttons/share.png" type="Texture" id=7]
+[ext_resource path="res://sprites/buttons/youtube.png" type="Texture" id=8]
+[ext_resource path="res://scenes/share.gd" type="Script" id=9]
+
+[sub_resource type="DynamicFont" id=1]
+size = 256
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 64
+font_data = ExtResource( 1 )
+
+[node name="credits" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="background1" type="Sprite" parent="."]
+modulate = Color( 0, 0, 0, 1 )
+position = Vector2( 488.983, 302.505 )
+scale = Vector2( 8.71725, 5.15009 )
+texture = ExtResource( 2 )
+
+[node name="background2" type="Sprite" parent="."]
+modulate = Color( 0.247059, 0.247059, 0.247059, 1 )
+position = Vector2( 470.188, 117.83 )
+scale = Vector2( 9.27907, 1.31429 )
+texture = ExtResource( 2 )
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+margin_left = 65.589
+margin_top = 8.05756
+margin_right = 1064.93
+margin_bottom = 213.058
+custom_fonts/normal_font = SubResource( 1 )
+text = "CREDITS"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button" type="Button" parent="."]
+margin_left = 980.507
+margin_top = 222.296
+margin_right = 1008.51
+margin_bottom = 244.296
+rect_scale = Vector2( 1.26893, 1.68417 )
+script = ExtResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Button"]
+position = Vector2( 14.579, 10.4852 )
+scale = Vector2( 1.7393, 1.34832 )
+texture = ExtResource( 4 )
+
+[node name="sound" type="AudioStreamPlayer" parent="Button"]
+stream = ExtResource( 3 )
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+margin_left = 97.5149
+margin_top = 251.0
+margin_right = 1508.0
+margin_bottom = 701.0
+rect_scale = Vector2( 0.600001, 0.68 )
+custom_fonts/normal_font = SubResource( 2 )
+text = "This game is made by me
+the graphics and code and everything
+however the sounds were download from the internet. If you want to check out my youtube channel theres a button below as well as a button to share the game link for download. 
+
+Thank you for playing"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="youtube" type="Button" parent="."]
+margin_left = 523.508
+margin_top = 477.175
+margin_right = 535.508
+margin_bottom = 497.175
+rect_scale = Vector2( 8, 5 )
+script = ExtResource( 6 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite2" type="Sprite" parent="youtube"]
+position = Vector2( 5.96675, 10.0142 )
+scale = Vector2( 0.85403, 1.4645 )
+texture = ExtResource( 8 )
+
+[node name="share" type="Button" parent="."]
+margin_left = 707.171
+margin_top = 476.776
+margin_right = 719.171
+margin_bottom = 496.776
+rect_scale = Vector2( 8, 5 )
+script = ExtResource( 9 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="share"]
+position = Vector2( 6.23611, 9.98254 )
+scale = Vector2( 0.833333, 1.38889 )
+texture = ExtResource( 7 )
+[connection signal="pressed" from="Button" to="Button" method="_on_Button_pressed"]
+[connection signal="pressed" from="youtube" to="youtube" method="_on_youtube_pressed"]
+[connection signal="pressed" from="share" to="share" method="_on_share_pressed"]

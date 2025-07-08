@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://sprites/enemies/enemy bullet.png" type="Texture" id=1]
+[ext_resource path="res://scenes/enemy_bullet.gd" type="Script" id=2]
+[ext_resource path="res://Sound/bullet.wav" type="AudioStream" id=3]
+
+[node name="bullet" type="KinematicBody2D"]
+script = ExtResource( 2 )
+
+[node name="Timer1" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 1 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+rotation = -3.13156
+polygon = PoolVector2Array( -15.6791, 7.37087, 5.10991, 7.37087, 5.2972, 6.05985, 8.29381, 6.24714, 11.665, 5.87256, 16.5345, 0.815773, 16.5345, -1.61897, 12.0396, -5.92661, 9.41754, -5.73932, 9.23026, -6.86305, 5.2972, -6.67576, 5.2972, -7.79949, -16.241, -7.6122 )
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 1048575
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+rotation = 3.12152
+polygon = PoolVector2Array( -17.124, 8.09111, 5.12468, 8.48841, 12.2761, 6.63435, 17.9707, 1.46947, 17.9707, -1.84135, 13.9977, -6.21164, 10.2896, -7.40353, 5.78493, -9.17127, -17.7264, -9.17127 )
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 3 )
+[connection signal="timeout" from="Timer1" to="." method="_on_Timer1_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]

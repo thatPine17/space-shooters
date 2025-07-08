@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://sprites/player/player.png" type="Texture" id=1]
+[ext_resource path="res://scripts/player.gd" type="Script" id=2]
+[ext_resource path="res://scenes/bullet.tscn" type="PackedScene" id=3]
+[ext_resource path="res://scenes/enemy_bullet.tscn" type="PackedScene" id=4]
+[ext_resource path="res://scenes/full_auto.tscn" type="PackedScene" id=5]
+[ext_resource path="res://scenes/speed_boost.tscn" type="PackedScene" id=6]
+[ext_resource path="res://scenes/damage_boost.tscn" type="PackedScene" id=7]
+[ext_resource path="res://scenes/health_boost.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Sound/player death.wav" type="AudioStream" id=9]
+
+[node name="player" type="KinematicBody2D"]
+script = ExtResource( 2 )
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PoolVector2Array( -8.20177, 15.3772, -6.01909, 15.278, -3.34035, 12.3016, 1.91792, 12.3016, 2.11634, 9.32526, -0.562397, 9.6229, 1.42186, 7.44022, 4.89429, 7.53943, 5.29115, 6.34888, 8.76359, 6.4481, 9.25965, 5.25755, 11.9384, 5.35676, 15.8077, 1.09062, 16.2045, -1.68733, 11.8392, -5.55663, 9.16044, -5.45741, 9.06123, -6.54875, 5.39036, -6.35033, 5.29115, -7.93773, 1.71949, -7.54088, -0.562397, -9.12828, 1.91792, -9.12828, 2.31477, -12.6007, -3.53877, -12.6007, -5.91988, -15.5771, -8.20177, -15.5771, -8.00334, -12.6999, -9.78917, -12.6007, -10.0868, -9.62434, -13.8569, -9.82277, -13.8569, -7.64009, -16.0396, -7.34245, -16.1388, 7.44022, -14.0553, 7.34101, -14.2537, 9.52369, -10.3844, 9.32526, -10.186, 11.9048, -8.00334, 12.2024 )
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 1 )
+
+[node name="player" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="player"]
+polygon = PoolVector2Array( -8.24475, 16.2451, -5.71921, 16.2451, -3.05336, 12.9479, 2.48879, 12.8778, 2.55895, 9.0193, 0.45433, 9.22976, 1.85741, 8.1073, 5.78603, 7.96699, 5.92633, 6.98484, 9.22357, 7.05499, 10.0654, 5.79222, 12.5208, 5.86238, 16.73, 1.37253, 16.6599, -3.04717, 12.0297, -5.92348, 9.71465, -6.3444, 8.45187, -7.81763, 6.06664, -7.67733, 1.22602, -8.65948, 2.76941, -9.57148, 2.41864, -13.0792, -3.54444, -13.3598, -5.78937, -16.7973, -8.87613, -15.8853, -8.80598, -13.4299, -10.4195, -12.1672, -10.7703, -10.6238, -13.9272, -10.3432, -14.4884, -8.37886, -16.8035, -7.95794, -17.0841, 8.1073, -15.3303, 7.96699, -14.9795, 10.3522, -11.1211, 10.1418, -10.9808, 12.8778, -8.66567, 12.8076 )
+
+[node name="bullet" parent="." instance=ExtResource( 3 )]
+visible = false
+position = Vector2( -1828.61, -658.979 )
+
+[node name="bullet2" parent="." instance=ExtResource( 4 )]
+visible = false
+position = Vector2( -4532.89, -1496.71 )
+
+[node name="speed" parent="." instance=ExtResource( 6 )]
+visible = false
+position = Vector2( -832.714, -235.451 )
+
+[node name="health" parent="." instance=ExtResource( 8 )]
+visible = false
+position = Vector2( -799.078, -474.266 )
+
+[node name="damage" parent="." instance=ExtResource( 7 )]
+visible = false
+position = Vector2( -819.26, -356.54 )
+
+[node name="full auto" parent="." instance=ExtResource( 5 )]
+visible = false
+position = Vector2( -825.987, -107.635 )
+
+[node name="sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 9 )

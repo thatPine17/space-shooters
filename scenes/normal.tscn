@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://scenes/normal.gd" type="Script" id=1]
+[ext_resource path="res://sprites/enemies/meduim.png" type="Texture" id=2]
+
+[node name="normal" type="KinematicBody2D"]
+position = Vector2( 25, 0 )
+script = ExtResource( 1 )
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PoolVector2Array( 8.04151, 15.3374, -4.05928, 12.3336, -0.97884, 7.65336, -5.21061, 7.43063, -5.09924, 6.42837, -8.32875, 6.42837, -9.10829, 5.20338, -11.8923, 5.20338, -16.5696, 1.3057, -16.3468, -1.47835, -12.1151, -5.4874, -9.33101, -5.59876, -8.99693, -7.04647, -5.65606, -7.15783, -5.54469, -8.04873, -1.31293, -8.16009, -3.56322, -15.3467, 8.75, -15.5, 8, -7.75, 14.75, -13.75, 16.5, -14, 16.5, 13.5, 14.5, 13.75, 8.25, 7.25 )
+
+[node name="Sprite" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PoolVector2Array( 7.95121, 16.4822, 5.28536, 16.6225, -2.29126, 8.34438, -5.51834, 8.48469, -6.21988, 7.64284, -10.85, 7.36223, -18.7073, 1.04838, -18.9879, -2.45932, -11.5665, -9.3166, -8.6234, -9.73705, -5.68027, -10.9984, -2.73712, -11.4188, 6.51274, -17.7256, 10.2968, -18.5665, 10.7172, -13.5211, 18.7057, -18.146, 18.2853, 15.4898 )
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]
