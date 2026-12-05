@@ -2,6 +2,8 @@
 
 My first Godot project, a simple space shooters game that I made when I was 14.
 
+![Main menu](docs/screenshots/menu.png)
+
 ## About
 
 A basic space shooters game built in Godot as a first project. Contains the
